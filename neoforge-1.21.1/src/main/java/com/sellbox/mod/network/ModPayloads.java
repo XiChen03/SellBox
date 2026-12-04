@@ -255,6 +255,10 @@ public class ModPayloads {
         for (Map.Entry<Item, Integer> entry : prices.entrySet()) {
             stringPrices.put(BuiltInRegistries.ITEM.getKey(entry.getKey()).toString(), entry.getValue());
         }
+        // NBT 精确价也必须同步，否则刚进服时 tooltip 只拿到基础价
+        for (Map.Entry<String, Integer> entry : SellBoxConfig.getAllPricesNbt().entrySet()) {
+            stringPrices.put(entry.getKey(), entry.getValue());
+        }
         PacketDistributor.sendToPlayer(player, new SyncAllPricesPayload(stringPrices));
     }
 
